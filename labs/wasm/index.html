@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><title>WASM demo</title><output id="result">Loading</output><script>WebAssembly.instantiateStreaming(fetch('add.wasm')).then(({instance})=>{document.querySelector('#result').textContent=instance.exports.add(2,3)}).catch(e=>{document.querySelector('#result').textContent=e.message})</script>
