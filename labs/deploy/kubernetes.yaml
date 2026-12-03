@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontier-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontier-api
+  template:
+    metadata:
+      labels:
+        app: frontier-api
+    spec:
+      containers:
+        - name: api
+          image: frontier-api:local
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontier-api
+spec:
+  selector:
+    app: frontier-api
+  ports:
+    - port: 8000
+      targetPort: 8000
