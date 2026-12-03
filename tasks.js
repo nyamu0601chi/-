@@ -1,0 +1,1 @@
+const Tasks = { add(items, title, id) { title = title.trim(); return title ? [...items, {id,title,done:false}] : items; }, toggle(items,id) { return items.map(t=>t.id===id?{...t,done:!t.done}:t); }, remove(items,id) { return items.filter(t=>t.id!==id); } }; if(typeof module!=='undefined') module.exports=Tasks;
