@@ -1,0 +1,21 @@
+name: Demo tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tasks.test.cjs
+      - run: |
+          for lab in fde agent rag evals edge-ai workflow llmops agentic-rag multi-agent; do
+            python labs/$lab/main.py || exit 1
+          done
+      - run: cargo test --manifest-path labs/rust/Cargo.toml
