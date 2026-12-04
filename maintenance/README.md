@@ -1,0 +1,6 @@
+# Maintenance runner
+Read-only source checks; writes a local JSON report. No automatic commits or AI API calls.
+Windows: install Python 3, Node.js and Rust, then from the repository root run `powershell -NoProfile -File maintenance/run.ps1`. If execution policy blocks scripts, review the script and use `python maintenance/maintain.py` instead. To schedule locally, use Windows Task Scheduler with the PowerShell command and repository working directory.
+Cloud: open Actions > Scheduled maintenance > Run workflow. Scheduled runs occur Monday, Wednesday and Friday at 10:00 UTC (18:00 China time). Reports are available as workflow artifacts. GitHub may delay scheduled runs.
+Edit config.json to change trusted commands. Missing tools and failed checks produce nonzero exit status. The report omits subprocess output to reduce accidental disclosure. Do not run untrusted repository code.
+This runner does not yet implement dependency vulnerability scanning, secret scanning or AI repair. Optional-dependency labs are not covered. Do not commit generated reports.
