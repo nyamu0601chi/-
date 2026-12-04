@@ -1,0 +1,2 @@
+# Engineering fundamentals
+Six dependency-free Python examples: resilience (timeout retry), data-quality (ID validation), privacy (basic email redaction, not comprehensive PII detection), feature-flags (stable rollout), caching (bounded LRU), structured-output (JSON validation). Run each with `python labs/<name>/main.py`. Each contains a basic assertion; tests have not been executed. These are educational examples, not production systems or evidence of external adoption.
