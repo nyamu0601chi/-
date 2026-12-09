@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tasks.test.cjs
+      - run: python -m unittest discover -s maintenance -p 'test_*.py'
       - run: |
           for lab in fde agent rag evals edge-ai workflow llmops agentic-rag multi-agent; do
             python labs/$lab/main.py || exit 1
